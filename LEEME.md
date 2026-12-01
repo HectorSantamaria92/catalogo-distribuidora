@@ -29,7 +29,7 @@ El proyecto está versionado con git. Cada cambio queda guardado en un commit y 
 - Copia en GitHub: https://github.com/HectorSantamaria92/catalogo-distribuidora (subir cambios con `git push`)
 - Ver el historial: `git log --oneline`
 - Ver qué cambió: `git status` y `git diff`
-- La lista con precios (imagen de WhatsApp) y la carpeta `salida/` no se guardan en git.
+- La base de precios (`lista-de-precios-base.jpeg`) y la carpeta `salida/` no se guardan en git.
 
 ## Generar los PDF y la web
 - Doble clic en `GENERAR-CATALOGO.bat` para generar todas las versiones del PDF y la carpeta `web/`.
@@ -42,6 +42,10 @@ El proyecto está versionado con git. Cada cambio queda guardado en un commit y 
 3. Vuelva a generar el catálogo. Los productos sin foto muestran un círculo con su inicial.
 
 Recomendado: fotos con fondo blanco, cuadradas o verticales, de al menos 600 px.
+
+## Archivos de origen
+- `lista-de-precios-base.jpeg`: base de precios de los productos, con cuentas bancarias. Es privada: no aparece en el catálogo, la web ni git.
+- `DOC-20261130-WA0084.pdf`: la misma lista sin precios, de donde salió `datos/productos.json`.
 
 ## Editar datos
 - `datos/config.json`: empresa (vacío = no se muestra), eslogan, edición, teléfono, WhatsApp, correo,

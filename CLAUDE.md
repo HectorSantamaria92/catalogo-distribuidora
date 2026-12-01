@@ -4,7 +4,10 @@ Distribuidor de medicamentos y artículos de consumo (México). El usuario habla
 Mantener este archivo y `LEEME.md` al día con cada cambio (el usuario lo pidió expresamente).
 
 ## Origen de los datos
-- `WhatsApp Image ... .jpeg`: lista de pedido original CON precios (hoja de Excel con cuentas bancarias). Los precios y datos bancarios NO van en el catálogo para clientes.
+- `lista-de-precios-base.jpeg`: la **base de precios** de los productos. Es una hoja de Excel con precios y cuentas bancarias, llegó por WhatsApp y se renombró el 2026-11-30.
+  - Es la referencia de precios del usuario.
+  - Los precios y datos bancarios NO van en el catálogo para clientes ni en la web.
+  - Nunca se sube a git ni a Netlify.
 - `DOC-20261130-WA0084.pdf`: la misma lista SIN precios (fuente del catálogo).
 - `image.png`: captura de referencia de diseño (catálogo de una distribuidora de lácteos en madryn-ads.com.ar). Se tomó la idea, no su marca: franja oscura diagonal arriba y cuadrícula densa de productos sin recuadro. De ahí sale la v2.
 - `datos/productos.json` es la fuente de verdad (91 productos). Categorías asignadas por Claude de forma aproximada; productos de categoría incierta quedaron en "Otros medicamentos".
@@ -70,7 +73,7 @@ Mantener este archivo y `LEEME.md` al día con cada cambio (el usuario lo pidió
 - Repositorio git local en la raíz, rama `main`, creado el 2026-11-30.
 - Usar la skill `git-commit` con Conventional Commits, en español.
 - `.gitignore`:
-  - Excluye la imagen de WhatsApp porque tiene precios y cuentas bancarias.
+  - Excluye `lista-de-precios-base.*` porque tiene precios y cuentas bancarias.
   - Excluye `salida/` (los PDF se regeneran), `.netlify/` y `node_modules/`.
 - `web/` SÍ se versiona, porque es lo que se publica.
 - `.gitattributes` marca pdf/jpg/png/webp como binarios. El PDF original se detectaba como texto y CRLF lo habría dañado.

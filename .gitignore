@@ -1,4 +1,5 @@
-# Lista original con precios y cuentas bancarias: no se versiona (información privada)
+# Lista base de precios (con cuentas bancarias): no se versiona (información privada)
+lista-de-precios-base.*
 WhatsApp Image*.jpeg
 
 # PDFs y HTML generados (se recrean con GENERAR-CATALOGO.bat)
