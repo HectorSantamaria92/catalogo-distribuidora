@@ -1,0 +1,10 @@
+# Lista original con precios y cuentas bancarias: no se versiona (información privada)
+WhatsApp Image*.jpeg
+
+# PDFs y HTML generados (se recrean con GENERAR-CATALOGO.bat)
+salida/
+
+# Netlify / Node (el token es secreto)
+.netlify-token
+.netlify/
+node_modules/

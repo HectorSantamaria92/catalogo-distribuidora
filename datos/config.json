@@ -1,0 +1,20 @@
+{
+  "empresa": "",
+  "eslogan": "Distribución de medicamentos y artículos de consumo",
+  "titulo": "Catálogo de Productos",
+  "edicion": "Edición 2026",
+  "telefono": "",
+  "whatsapp": "",
+  "correo": "",
+  "direccion": "",
+  "nota": "Disponibilidad sujeta a existencias. Consulte precios y condiciones con su asesor de ventas.",
+  "ordenCategorias": [
+    "Analgésicos y antiinflamatorios",
+    "Gripa, tos y resfriado",
+    "Gastrointestinal",
+    "Antibióticos",
+    "Vitaminas y complementos",
+    "Otros medicamentos",
+    "Cuidado personal y artículos varios"
+  ]
+}

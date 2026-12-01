@@ -1,0 +1,13 @@
+Nombres de archivo esperados (usar .jpg, .png o .webp):
+
+acromicina-20-piezas.jpg    <- Acromicina 20 Piezas
+cepillo-colgate-premier-clean-tira-c-12.jpg    <- Cepillo Colgate Premier Clean Tira c/12
+duals-nordin-10-pares.jpg    <- Duals Nordin 10 Pares
+encendedor-galaxy-caja-c-50.jpg    <- Encendedor Galaxy Caja c/50
+encendedor-galaxy-max-caja-c-25.jpg    <- Encendedor Galaxy MAX Caja c/25
+encendedor-tipo-soplete-caja-c-20.jpg    <- Encendedor Tipo Soplete Caja c/20
+navaja-jafepa-caja-c-100.jpg    <- Navaja JAFEPA Caja c/100
+omeprazol-ultizol-32-piezas.jpg    <- Omeprazol Ultizol 32 Piezas
+rastrillo-jafepa-con-banda-caja-c-10.jpg    <- Rastrillo JAFEPA con Banda Caja c/10
+rastrillo-jafepa-sin-banda-caja-c-10.jpg    <- Rastrillo JAFEPA sin Banda Caja c/10
+vaporub-guatemalteco-12-latas.jpg    <- Vaporub Guatemalteco 12 Latas
