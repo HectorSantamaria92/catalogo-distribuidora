@@ -69,4 +69,5 @@ Mantener este archivo y `LEEME.md` al día con cada cambio (el usuario lo pidió
   - Excluye `salida/` (los PDF se regeneran), `.netlify/` y `node_modules/`.
 - `web/` SÍ se versiona, porque es lo que se publica.
 - `.gitattributes` marca pdf/jpg/png/webp como binarios. El PDF original se detectaba como texto y CRLF lo habría dañado.
-- Sin remoto todavía. Si el usuario quiere GitHub, `gh` no está instalado.
+- Remoto `origin` = https://github.com/HectorSantamaria92/catalogo-distribuidora.git (rama `main`, primer push el 2026-11-30). Al crearlo era PÚBLICO; se le recomendó hacerlo privado.
+- Git 2.32 fallaba con "SSL certificate problem". Se resolvió con `git config http.sslBackend schannel`, local al repo. `gh` no está instalado.

@@ -22,6 +22,7 @@ Para actualizarla después de cambiar datos o fotos:
 
 ## Historial de cambios (git)
 El proyecto está versionado con git. Cada cambio queda guardado en un commit y se puede volver atrás.
+- Copia en GitHub: https://github.com/HectorSantamaria92/catalogo-distribuidora (subir cambios con `git push`)
 - Ver el historial: `git log --oneline`
 - Ver qué cambió: `git status` y `git diff`
 - La lista con precios (imagen de WhatsApp) y la carpeta `salida/` no se guardan en git.
