@@ -12,6 +12,17 @@ Mantener este archivo y `LEEME.md` al día con cada cambio (el usuario lo pidió
 - `image.png`: captura de referencia de diseño (catálogo de una distribuidora de lácteos en madryn-ads.com.ar). Se tomó la idea, no su marca: franja oscura diagonal arriba y cuadrícula densa de productos sin recuadro. De ahí sale la v2.
 - `datos/productos.json` es la fuente de verdad (91 productos). Categorías asignadas por Claude de forma aproximada; productos de categoría incierta quedaron en "Otros medicamentos".
 
+## Lista de precios con ganancia (2026-11-30)
+- `datos/precios-base.json`: costos transcritos de `lista-de-precios-base.jpeg`. Es PRIVADO y está en `.gitignore`.
+  - Tiene los 91 productos, con nombre y presentación idénticos a productos.json.
+  - Suma de costos: $4,844.00.
+- `node generar-lista-precios.js [porcentaje]` (por defecto 50) escribe en `salida/lista-precios/`:
+  - `Lista-de-Precios-<p>.pdf`: para clientes. Una hoja con estilo v2 y dos columnas alfabéticas; solo muestra el precio de venta.
+  - `Lista-de-Precios-<p>-interna.csv`: para Excel, con UTF-8 BOM. Tiene costo, ganancia y precio.
+- Fórmula: precio = costo × (1 + p/100), es decir **markup sobre el costo**. Con 50%, $20 → $30.
+  - El usuario no especificó el tipo; se le aclaró que un margen del 50% sobre la venta sería ×2.
+  - No se redondea; quedan centavos .25/.75.
+
 ## Estructura (sistema de versiones, desde 2026-11-30)
 - `generar-catalogo.js [version...]`: sin argumentos genera todas las carpetas de `versiones/` que tengan `plantilla.js`. Escribe `salida/<version>/catalogo.html` y `salida/<version>/Catalogo-Productos-<version>.pdf` (Edge headless, tamaño carta).
 - `lib/comun.js`: `cargarDatos()` (orden alfabético, claves P-001…, rutas de foto `../../imagenes/...`, grupos por categoría, contacto), `escribirFaltantes()`, `imprimirPdf()`.

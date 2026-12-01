@@ -43,6 +43,14 @@ El proyecto está versionado con git. Cada cambio queda guardado en un commit y 
 
 Recomendado: fotos con fondo blanco, cuadradas o verticales, de al menos 600 px.
 
+## Lista de precios con ganancia
+Escriba en la terminal: `node generar-lista-precios.js 50`. Cambie el 50 por el porcentaje de ganancia que quiera.
+Los archivos quedan en `salida/lista-precios/`:
+- `Lista-de-Precios-50.pdf`: para enviar a clientes; solo muestra el precio de venta.
+- `Lista-de-Precios-50-interna.csv`: para usted; ábralo con Excel. Muestra costo, ganancia y precio.
+
+Los costos están en `datos/precios-base.json`, que no se sube a git. Si cambia un costo, edítelo ahí y vuelva a generar.
+
 ## Archivos de origen
 - `lista-de-precios-base.jpeg`: base de precios de los productos, con cuentas bancarias. Es privada: no aparece en el catálogo, la web ni git.
 - `DOC-20261130-WA0084.pdf`: la misma lista sin precios, de donde salió `datos/productos.json`.
