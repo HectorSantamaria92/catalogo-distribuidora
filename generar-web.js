@@ -14,20 +14,46 @@ const { config, ordenados, grupos } = cargarDatos();
 fs.rmSync(DIR_FOTOS, { recursive: true, force: true });
 fs.mkdirSync(DIR_FOTOS, { recursive: true });
 
+// Ancho y alto en píxeles de una imagen JPG, PNG o WEBP (PhotoSwipe los necesita).
+function medidas(ruta) {
+  const b = fs.readFileSync(ruta);
+  if (b.readUInt32BE(0) === 0x89504e47) return [b.readUInt32BE(16), b.readUInt32BE(20)];
+  if (b.toString('ascii', 0, 4) === 'RIFF' && b.toString('ascii', 8, 12) === 'WEBP') {
+    const t = b.toString('ascii', 12, 16);
+    if (t === 'VP8 ') return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+    if (t === 'VP8L') { const v = b.readUInt32LE(21); return [(v & 0x3fff) + 1, ((v >> 14) & 0x3fff) + 1]; }
+    if (t === 'VP8X') return [b.readUIntLE(24, 3) + 1, b.readUIntLE(27, 3) + 1];
+  }
+  if (b[0] === 0xff && b[1] === 0xd8) {
+    let i = 2;
+    while (i < b.length) {
+      if (b[i] !== 0xff) { i++; continue; }
+      const m = b[i + 1];
+      if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)];
+      if (m === 0xd8 || m === 0x01 || (m >= 0xd0 && m <= 0xd7)) { i += 2; continue; }
+      i += 2 + b.readUInt16BE(i + 2);
+    }
+  }
+  return [800, 800];
+}
+
 const productos = ordenados.map((p) => {
-  let foto = null;
+  const item = { n: p.nombre, p: p.presentacion, g: grupos.findIndex((g) => g.nombre === p.categoria), f: null };
   if (p.foto) {
     const archivo = decodeURIComponent(p.foto.split('/').pop());
-    fs.copyFileSync(path.join(RAIZ, 'imagenes', archivo), path.join(DIR_FOTOS, archivo));
-    foto = 'img/' + encodeURIComponent(archivo);
+    const origen = path.join(RAIZ, 'imagenes', archivo);
+    fs.copyFileSync(origen, path.join(DIR_FOTOS, archivo));
+    item.f = 'img/' + encodeURIComponent(archivo);
+    [item.w, item.h] = medidas(origen);
   }
-  return { n: p.nombre, p: p.presentacion, g: grupos.findIndex((g) => g.nombre === p.categoria), f: foto };
+  return item;
 });
 
 const hayPdf = fs.existsSync(PDF_ORIGEN);
 if (hayPdf) fs.copyFileSync(PDF_ORIGEN, path.join(DIR_WEB, 'catalogo.pdf'));
-fs.copyFileSync(path.join(RAIZ, 'plantilla-web', 'estilos.css'), path.join(DIR_WEB, 'estilos.css'));
-fs.copyFileSync(path.join(RAIZ, 'plantilla-web', 'app.js'), path.join(DIR_WEB, 'app.js'));
+for (const f of ['estilos.css', 'app.js']) fs.copyFileSync(path.join(RAIZ, 'plantilla-web', f), path.join(DIR_WEB, f));
+// PhotoSwipe 5.4.4 (MIT) — visor de fotos con zoom, guardado localmente en plantilla-web/vendor/
+fs.cpSync(path.join(RAIZ, 'plantilla-web', 'vendor'), path.join(DIR_WEB, 'vendor'), { recursive: true });
 
 const datos = {
   categorias: grupos.map((g) => g.nombre),
@@ -50,6 +76,7 @@ const html = `<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap">
+<link rel="stylesheet" href="vendor/photoswipe.css">
 <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
@@ -86,6 +113,7 @@ const html = `<!doctype html>
 </footer>
 
 <script>window.CATALOGO = ${json};</script>
+<script src="vendor/photoswipe.umd.min.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

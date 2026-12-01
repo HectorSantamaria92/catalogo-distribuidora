@@ -53,6 +53,11 @@ Mantener este archivo y `LEEME.md` al día con cada cambio (el usuario lo pidió
   - Cuadrícula responsiva: 2 columnas en celular, ~6 en PC.
   - Fuente **Montserrat** (Google Fonts), solo en la web; los PDF siguen con Georgia/Segoe UI.
   - Las tarjetas muestran solo foto, nombre y presentación.
+  - Visor de fotos: **PhotoSwipe 5.4.4** (MIT). El usuario pidió "una librería, la más bonita"; Fancybox y lightGallery necesitan licencia comercial.
+    - Va guardado localmente en `plantilla-web/vendor/` y se copia a `web/vendor/`.
+    - Abre con animación zoom desde la tarjeta. Tiene zoom con rueda, doble toque o pellizco, flechas/deslizar por los productos visibles y leyenda propia (categoría, nombre, presentación).
+    - Colores con variables `--pswp-*`.
+    - `generar-web.js` lee ancho y alto de cada foto (JPG/PNG/WEBP), porque PhotoSwipe los necesita.
 - Cambios pedidos por el usuario el 2026-11-30:
   - Se quitaron los botones "+ Agregar" y la lista de pedido por WhatsApp.
   - Se quitaron las claves P-0xx de la web. En los PDF siguen.

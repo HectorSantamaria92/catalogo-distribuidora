@@ -10,7 +10,11 @@ Las dos versiones usan los mismos datos (`datos/`) y las mismas fotos (`imagenes
 
 ## Página web
 `web/` es el sitio listo para publicar: index.html, las fotos en `web/img/` y el PDF v2 para descargar.
-Tiene búsqueda y filtro por categoría, y usa la fuente Montserrat.
+Tiene búsqueda, filtro por categoría y fuente Montserrat. Al dar clic en un producto se abre su foto en grande. Ahí se puede:
+- hacer zoom con la rueda del mouse, con doble clic o con dos dedos en el celular;
+- pasar al siguiente producto con las flechas o deslizando el dedo.
+
+El visor es la librería PhotoSwipe.
 
 Publicada en Netlify: https://peaceful-kitsune-c8339f.netlify.app
 

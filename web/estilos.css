@@ -68,6 +68,8 @@ button { cursor: pointer; }
 
 .rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 30px 18px; }
 .producto { text-align: center; }
+.producto[data-i] { cursor: zoom-in; outline-offset: 4px; }
+.producto[data-i]:focus-visible { outline: 2px solid var(--dorado); }
 .foto { height: 140px; display: flex; align-items: center; justify-content: center; }
 .foto img { max-width: 100%; max-height: 100%; object-fit: contain; mix-blend-mode: multiply; transition: transform .2s; }
 .producto:hover .foto img { transform: scale(1.05); }
@@ -88,6 +90,34 @@ button { cursor: pointer; }
   .foto { height: 110px; }
   .producto h3 { font-size: 13.5px; }
 }
+
+/* Visor de fotos (PhotoSwipe) con la identidad del catálogo */
+.pswp {
+  --pswp-bg: #0d1828;
+  --pswp-placeholder-bg: #ffffff;
+  --pswp-icon-color: #ffffff;
+  --pswp-icon-color-secondary: #15263f;
+  --pswp-icon-stroke-color: #15263f;
+  --pswp-error-text-color: #d9c49c;
+  font-family: var(--fuente);
+}
+.pswp__img { background: #fff; }
+.pswp__counter { font-size: 13px; font-weight: 600; letter-spacing: 1px; color: var(--dorado-claro); opacity: 1; }
+.pswp__button:hover .pswp__icn { fill: var(--dorado-claro); }
+.pswp__leyenda {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 16px 24px; text-align: center; color: #fff;
+  background: linear-gradient(to top, rgba(13, 24, 40, .95), rgba(13, 24, 40, 0));
+  pointer-events: none;
+}
+.pswp__leyenda .cat { font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--dorado-claro); font-weight: 600; }
+.pswp__leyenda h3 { margin-top: 4px; font-size: 20px; font-weight: 700; }
+.pswp__leyenda h3::after {
+  content: ""; display: block; width: 40px; height: 2px; margin: 8px auto 6px; background: var(--dorado);
+}
+.pswp__leyenda .pres { font-size: 13px; color: #cbd2dc; }
+.pswp--ui-visible .pswp__leyenda { opacity: 1; transition: opacity .25s; }
+.pswp:not(.pswp--ui-visible) .pswp__leyenda { opacity: 0; transition: opacity .25s; }
+@media (max-width: 520px) { .pswp__leyenda h3 { font-size: 17px; } }
 
 /* Pie */
 .pie { background: var(--marino-osc); color: #cbd2dc; text-align: center; padding: 28px 16px 32px; font-size: 13px; border-top: 4px solid var(--dorado); }
